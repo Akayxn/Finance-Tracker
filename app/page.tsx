@@ -1,7 +1,16 @@
+import { transactions } from "@/data/transactions";
+
 export default function Page() {
   return (
-    <h1 className="text-xl text-green-700 border-2 border-red-200 block text-center bg-gray-200 dark:bg-gray-700">
-      Finance Tracker
-    </h1>
+    <div>
+      <h1 className="text-xl text-amber-400 font-semibold">Finance Tracker</h1>
+      <ul>
+        {transactions.map((transaction) => (
+          <li key={transaction.id}>
+            {transaction.date} | {transaction.amount} | {transaction.category}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
