@@ -19,6 +19,16 @@ export default function Page() {
     0,
   );
 
+  const spentPerCategory = expenseTransactions.reduce(
+    (acc, curr) => {
+      if (acc[curr.category]) acc[curr.category] += curr.amount;
+      else acc[curr.category] = curr.amount;
+
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
   const balance = incomeSum + totalSpent;
 
   return (
@@ -40,6 +50,18 @@ export default function Page() {
           </li>
         ))}
       </ul>
+
+      <div>
+        <h1>Spent Per Category</h1>
+
+        <ul>
+          {Object.entries(spentPerCategory).map(([category, amount]) => (
+            <li key={category}>
+              {category}:{amount}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
