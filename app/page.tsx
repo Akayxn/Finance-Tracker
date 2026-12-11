@@ -1,3 +1,4 @@
+import TransactionList from "@/components/TransactionList";
 import { transactions } from "@/data/transactions";
 
 export default function Page() {
@@ -31,37 +32,5 @@ export default function Page() {
 
   const balance = incomeSum + totalSpent;
 
-  return (
-    <div>
-      <h1 className="text-xl text-amber-400 font-semibold">Finance Tracker</h1>
-      <div>
-        <h3>Total Balance</h3>
-        <p>{balance}</p>
-        <h3>Total Income</h3>
-        <p>{incomeSum}</p>
-        <h3>Total Expense</h3>
-        <p>{totalSpent}</p>
-      </div>
-
-      <ul>
-        {transactions.map((transaction) => (
-          <li key={transaction.id}>
-            {transaction.date} | {transaction.amount} | {transaction.category}
-          </li>
-        ))}
-      </ul>
-
-      <div>
-        <h1>Spent Per Category</h1>
-
-        <ul>
-          {Object.entries(spentPerCategory).map(([category, amount]) => (
-            <li key={category}>
-              {category}:{amount}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
+  return <TransactionList transactions={transactions} />;
 }
