@@ -1,3 +1,5 @@
+import SpentPerCategory from "@/components/SpentPerCategory";
+import Summary from "@/components/Summary";
 import TransactionList from "@/components/TransactionList";
 import { transactions } from "@/data/transactions";
 
@@ -35,28 +37,11 @@ export default function Page() {
   return (
     <div>
       <h1 className="text-xl text-amber-400 font-semibold">Finance Tracker</h1>
-      <div>
-        <h3>Total Balance</h3>
-        <p>{balance}</p>
-        <h3>Total Income</h3>
-        <p>{incomeSum}</p>
-        <h3>Total Expense</h3>
-        <p>{totalSpent}</p>
-      </div>
+      <Summary balance={balance} income={incomeSum} expense={totalSpent} />
 
       <TransactionList transactions={transactions}></TransactionList>
 
-      <div>
-        <h1>Spent Per Category</h1>
-
-        <ul>
-          {Object.entries(spentPerCategory).map(([category, amount]) => (
-            <li key={category}>
-              {category}:{amount}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <SpentPerCategory spentPerCategory={spentPerCategory}></SpentPerCategory>
     </div>
   );
 }
