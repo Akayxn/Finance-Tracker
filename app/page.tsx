@@ -2,6 +2,7 @@ import SpentPerCategory from "@/components/SpentPerCategory";
 import Summary from "@/components/Summary";
 import TransactionList from "@/components/TransactionList";
 import { transactions } from "@/data/transactions";
+import { AddTransactionForm } from "@/components/AddTransactionForm";
 
 export default function Page() {
   const incomeTransactions = transactions.filter(
@@ -42,6 +43,8 @@ export default function Page() {
       <TransactionList transactions={transactions}></TransactionList>
 
       <SpentPerCategory spentPerCategory={spentPerCategory}></SpentPerCategory>
+
+      <AddTransactionForm></AddTransactionForm>
     </div>
   );
 }
