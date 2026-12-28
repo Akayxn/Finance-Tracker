@@ -10,13 +10,25 @@ export const AddTransactionForm = () => {
 
   function handleLogging() {
     if (amount == "") return;
+    const incomeCategoryList: string[] = [
+      "Salary",
+      "Side Business",
+      "Stock Market",
+    ];
+    let signedAmount: string = "";
+
+    if (incomeCategoryList.includes(currentCategory))
+      signedAmount += "+" + Math.abs(Number(amount));
+    else signedAmount += "-" + Math.abs(Number(amount));
+
     const newTransaction: Transaction = {
       id: crypto.randomUUID(),
       date: new Date().toISOString().slice(0, 10),
       category: currentCategory,
-      amount: Number(amount),
+      amount: Number(signedAmount),
     };
     console.log(newTransaction);
+    setAmount("");
   }
 
   return (
