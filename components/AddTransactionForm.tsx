@@ -3,7 +3,11 @@
 import { Transaction } from "@/types/transaction";
 import { useState } from "react";
 
-export const AddTransactionForm = () => {
+export const AddTransactionForm = ({
+  onAdd,
+}: {
+  onAdd: (t: Transaction) => void;
+}) => {
   const [amount, setAmount] = useState("");
   const [currentCategory, setCurrentCategory] =
     useState<Transaction["category"]>("Billing");
@@ -27,7 +31,7 @@ export const AddTransactionForm = () => {
       category: currentCategory,
       amount: Number(signedAmount),
     };
-    console.log(newTransaction);
+    onAdd(newTransaction);
     setAmount("");
   }
 

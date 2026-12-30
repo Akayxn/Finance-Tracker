@@ -3,6 +3,7 @@ import Summary from "@/components/Summary";
 import TransactionList from "@/components/TransactionList";
 import { transactions } from "@/data/transactions";
 import { AddTransactionForm } from "@/components/AddTransactionForm";
+import TransactionPanel from "@/components/TransactionPanel";
 
 export default function Page() {
   const incomeTransactions = transactions.filter(
@@ -40,11 +41,8 @@ export default function Page() {
       <h1 className="text-xl text-amber-400 font-semibold">Finance Tracker</h1>
       <Summary balance={balance} income={incomeSum} expense={totalSpent} />
 
-      <TransactionList transactions={transactions}></TransactionList>
-
       <SpentPerCategory spentPerCategory={spentPerCategory}></SpentPerCategory>
-
-      <AddTransactionForm></AddTransactionForm>
+      <TransactionPanel></TransactionPanel>
     </div>
   );
 }
